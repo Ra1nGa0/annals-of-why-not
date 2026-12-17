@@ -1,0 +1,303 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=11pt]{geometry}
+\usepackage{amsmath,amsthm,microtype,xcolor,unicode-math,hyperref}
+\definecolor{ink}{HTML}{17334A}
+\definecolor{sea}{HTML}{006C67}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+pdftitle={Good edge labellings just above powers of two}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1.4em}
+\makeatletter
+\def\ps@note{\def\@oddhead{\color{sea}\sffamily\footnotesize
+  EXTREMAL GRAPH THEORY\hfill RESEARCH NOTE \enspace / \enspace 17 DEC 2026}
+  \def\@oddfoot{\color{ink}\sffamily\footnotesize
+  Good edge labellings just above powers of two\hfill Draft for review \quad / \quad \thepage}
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\newcommand{\heading}[2]{{\color{ink}\sffamily\Large\bfseries
+  {\color{sea}#1}\quad #2\par}\vspace{1pt}}
+\newcommand{\lead}[1]{\textcolor{sea}{\textbf{#1}}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathcal E}
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{23}{27}\selectfont
+Good edge labellings just above\\ powers of two\par}
+\vspace{4pt}
+\lead{Abstract.}
+Write $f(n)$ for the maximum number of edges in a simple graph on $n$ vertices
+that admits real edge labels with at most one nondecreasing path between
+each ordered pair of distinct vertices. We prove that $f(2^k+2)=k(2^{k-1}+1)$
+for every $k\ge4$. More generally, for even $n=2^k+r$ with $2^k\ge25r^4$
+and $r\ge0$, we obtain $f(n)=kn/2$. We use a network of binary switches
+to bound a matching between the inputs and outputs joined by unusually
+long routes.
+
+\vspace{4pt}
+\heading{1}{The problem and the lower bound}
+Mehrabian, Mitsche and Pra{\l}at~[1] proved
+$b(n)\le f(n)\le (n/2)\log_2 n$, where $b(n)$ counts the ones in the binary
+expansions of $0,\ldots,n-1$. They asked about the second-order term and
+whether $f=b$. The latter question has a negative answer. Nistal~[2] gives
+a cyclic construction with $36$ edges at $n=18$, where $b(18)=35$.
+Klein~[3] obtains $f(10)=16>b(10)=15$ from a Boolean Bruhat interval.
+We determine when the cyclic construction is optimal in two ranges.
+
+\lead{Theorem 1.} Put $M=2^k$ for an integer $k\ge1$. Then
+\[
+ f(M+2)=k(M+2)/2\qquad(k\ge4).
+\]
+\lead{Theorem 2.} If $n=M+r$, $0<r<M$, then
+\[
+ 2f(n)-kn < 6\sqrt{2}\,\frac{n}{M}\,\frac{r^2}{\sqrt M}.
+\]
+In particular, $f(n)=kn/2$ if $n$ is even and $M\ge25r^4$. The equality
+also holds at $r=0$ by~[1].
+
+\lead{Construction [2].} For any even $n=2m\ge M$, use two copies of
+$\mathbb Z/m\mathbb Z$. For $j=0,\ldots,k-1$, join $(x,0)$ to
+$(x+2^j-1,1)$ with label $j$ for every $x$. These $k$ disjoint perfect
+matchings give $kn/2$ edges. A nondecreasing simple path uses strictly
+increasing labels since each label class is a matching.
+
+From $(x,0)$ the subsets of the first $h$ labels, read in order, end
+exactly once each at
+\[
+ (x-z,0),\ (x+z,1)\qquad (0\le z<2^{h-1}),\quad 1\le h\le k .
+\]
+Indeed, this holds for $h=1$. Appending label $h$ changes sides and replaces
+$z$ by $2^h-1-z$, filling the next disjoint range since $2^h\le m$ for
+$h<k$. The symmetry $(x,b)\mapsto(-x,1-b)$ handles the other side.
+
+\lead{Example.} At $n=18$ the four shifts are $0,1,3,7$ modulo nine.
+The logarithmic bound permits $37$ edges. Theorem 1 excludes this
+last edge, even if the graph and all its labels can be redesigned.
+
+\newpage
+\heading{2}{A route matrix and two inequalities}
+Fix a good labelling with $m$ edges. Break ties arbitrarily, which can
+only discard nondecreasing paths. Place one wire at each vertex and
+process the edges in increasing order. An edge puts a switch between
+its two wires. A route enters a switch on either input and leaves on
+either output, staying at the same vertex or crossing the edge.
+Its \emph{depth} counts all switches it encounters, including stays.
+A wire segment runs between successive switches on a vertex, with
+the input and output boundaries allowed as ends.
+
+\lead{Uniqueness.} Crossings give a strictly increasing walk. A repeated
+vertex would give a simple cycle between two visits with strictly increasing
+edge labels. Its last edge and the preceding path would give two increasing
+paths with the same ordered endpoints. Thus all nonempty crossing sequences
+are simple paths. Each determines all stays, and the empty sequence is the
+unique return route. In particular, at most one route joins input $i$ to
+output $j$.
+
+\lead{Mass.} Give a route of depth $d$ weight $P_{ij}=2^{-d}$ and set
+$P_{ij}=0$ for missing pairs. Each switch splits mass equally. Starting with
+one unit per input, each wire carries one unit throughout. Hence $P$ is
+doubly stochastic. Each switch sees two units of mass, so
+$\sum dP_{ij}=2m$. Sums involving $d$ run only over present routes.
+
+For any one segment, the prefixes reaching it have weights $2^{-p}$ with
+sum one. The suffixes leaving it have weights $2^{-q}$ with sum one by
+the reverse scan. All prefix--suffix combinations occur, of weight
+$2^{-p-q}$. Uniqueness gives distinct inputs for the prefixes and distinct
+outputs for the suffixes. They form a rectangle of total mass one in $P$.
+In particular, if a switch has incoming prefix counts $a_1,a_2$ and
+outgoing suffix counts $b_1,b_2$, its two output segments each have
+$a_1+a_2$ prefixes and its two input segments each have $b_1+b_2$
+suffixes. The two incoming sets of inputs must be disjoint, since a
+common input could use either side to reach the same output.
+
+\lead{Long and short routes.} Take $n=M+r$, $0\le r<M$. Define
+\[
+\begin{array}{ll}
+ A=\displaystyle\sum_{d>k}(1/M-P_{ij}),&
+ L=\displaystyle\sum_{d>k}(d-k)P_{ij},\\[4pt]
+ B=\displaystyle\sum_{d<k}(P_{ij}-1/M),&
+ S=\displaystyle\sum_{d<k}(k-d)P_{ij}.
+\end{array}
+\]
+At depth $k+h$ the summand of $A$ is $(2^h-1)P_{ij}$. At depth
+$k-h$ the summand of $B$ is $(1-2^{-h})P_{ij}$. For integers
+$h\ge1$, $h\le 2^h-1$ and $2(1-2^{-h})\le h$. Consequently
+\begin{equation}
+ e:=2m-kn=L-S,\qquad L\le A,\qquad 2B\le S .
+\end{equation}
+On any row or column $v$, with $s_v$ present entries, its contributions
+satisfy $A_v-B_v=s_v/M-1\le r/M$. Summing by rows gives
+\begin{equation}
+ A\le B+nr/M,\qquad B\le nr/M-e .
+\end{equation}
+The second estimate follows from $e\le A-2B$. These two inequalities
+will be used at different scales.
+
+\newpage
+\heading{3}{Exactly two extra vertices}
+\lead{Proof of Theorem 1.}
+Suppose $n=M+2$, $k\ge4$ and $m>kn/2$. Then $e\ge2$ by parity,
+so (2) gives $MB\le4$. In $X=MP$ the total of all positive
+deviations $(X_{ij}-1)_+$ is at most four. Each row and column of $X$
+sums to $M$, two less than its number of entries.
+
+A segment with $a$ prefixes and $b$ suffixes corresponds to an $a$ by $b$
+rectangle of sum $M$. Its excess over $ab$ is at most four. Its deficit
+is at most $2a+4$, since the full $a$ rows have deficit $2a$ and the
+part outside the rectangle has excess at most four. Columns give the
+same estimate with $b$. Thus
+\begin{equation}
+ M-4\le ab\le M+4+2\min(a,b).
+\end{equation}
+
+\lead{Case $M\ge32$.}
+Every product in (3) is strictly less than $2(M-4)$. Indeed, $x=ab$
+satisfies $x-2\sqrt x\le M+4$. At $x=2(M-4)$ the opposite strict
+inequality holds since $M-12>2\sqrt{2(M-4)}$ for $M\ge32$, and
+$x-2\sqrt x$ increases for $x>1$.
+
+Initially each prefix count is one. If two incoming counts are powers
+of two, they must be equal. They share the same suffix count, and
+unequal powers would give a product ratio of at least two. Both outgoing
+counts are the sum, so induction gives only powers of two. Each switch
+increases the sum of the base-two logarithms of the current prefix
+counts by two. At the end each count is at most $n<2M$, hence at most
+$M$. This gives $2m\le kn$, a contradiction.
+
+For $M=16$ the ratio argument alone fails. For example, products $12$
+and $24$ are both compatible with (3) at a common suffix count of six.
+We use the joint constraint on disjoint rows and then count levels
+from both ends.
+
+\lead{Case $M=16$.}
+A prefix count of one can meet only another one. Otherwise let the
+incoming counts be $1,a$ with $a\ge2$ and common suffix count $b\ge12$.
+The singleton row contributes at least $16-b$ positive deviation. The
+other $a$ rows are disjoint from it by uniqueness. Outside their
+rectangle they contribute at least $ab-16-2a$. Together these bounds
+give at least $16-b+a(b-2)-16\ge b-4\ge8$, impossible.
+Reversing the network gives the suffix version. Hence all counts
+other than one are even, by induction from each end.
+
+Give a segment level $0$ or $1$ if its prefix count is $1$ or $2$,
+respectively, and level $4$ or $3$ if its suffix count is $1$ or $2$.
+Give all others level $2$. The rules are disjoint since $ab\ge12$.
+Also (3) excludes $a\ge8,\ b\ge4$ and the reverse, since
+$ab-2b\ge24>20$ in the first case.
+
+\newpage
+\heading{3\kern.1em{\small\itshape\ (continued)}}{The five levels at eighteen vertices}
+Write the incoming prefix counts as $a_1,a_2$ and outgoing suffix
+counts as $b_1,b_2$. The common incoming suffix count is $b_1+b_2$
+and the common outgoing prefix count is $a_1+a_2$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{lll}
+\hline
+Switch case & Incoming levels & Outgoing levels\\
+\hline
+$1,1$ & $0,0$ & $1,1$\\
+$2,2$ & $1,1$ & $2,2$\\
+$2,\ \ge4$ & $1,2$ & $2,3$\\
+both $\ge4$, both $b_i=2$ & $2,2$ & $3,3$\\
+both $\ge4$, both $b_i=1$ & $3,3$ & $4,4$\\
+\hline
+\end{tabular}
+\end{center}
+For $2,2$, the outgoing prefix count is four, forcing both $b_i\ge4$
+by (3) and evenness. In the mixed case $b_1+b_2\ge6$ from the smaller
+input and $b_1+b_2<8$ from the larger. They sum to six, so they are
+two and four since a singleton can meet only a singleton. Finally, two
+inputs of size at least four give outgoing prefix counts at least eight,
+forcing each $b_i<4$. This proves the table up to interchange of sides.
+
+Every switch raises the sum of current levels by two. Initial levels are
+zero and final levels four, so $2m=4n$, again a contradiction. The
+construction in Section 1 completes the proof. \hfill\textcolor{sea}{\rule{6pt}{6pt}}
+
+\vspace{6pt}
+\heading{4}{A matching of long routes}
+\lead{Proof of Theorem 2.}
+Assume $e>0$, since otherwise the bound is immediate. Form a bipartite
+graph on separate copies of the inputs and outputs. Put an edge at each
+present pair of depth greater than $k$. Let $\nu$ be its matching number.
+By K\H{o}nig's bipartite matching theorem there is a vertex cover $C$
+with $|C|=\nu$. Each term of $A$ is covered at least once, and each
+term of $B$ at most twice. Thus
+\begin{equation}
+ A\le\sum_{v\in C}A_v\le\sum_{v\in C}B_v+\nu r/M\le2B+\nu r/M,
+ \qquad e\le \nu r/M .
+\end{equation}
+To bound $\nu$, put $t=\lfloor(k+1)/2\rfloor$ and $u=k+1-t$.
+Choose a maximum matching. Assign each matched route to the segment
+immediately after its $t$-th switch. At such a segment $w$ it has prefix
+depth $t$ and suffix depth at least $u$. If $h_w$ routes are assigned
+there, their distinct prefixes each have weight $2^{-t}$, so $h_w\le2^t$.
+
+\newpage
+\heading{4\kern.1em{\small\itshape\ (continued)}}{Counting the short routes}
+Let $\alpha_w$ be the mass of prefixes at $w$ of depth at least $t$,
+and $\beta_w$ the mass of suffixes of depth at least $u$. Consider a
+matched pair $(i,j)$ assigned to $w$. Its prefix followed by any such
+suffix of depth $q\ge u$ contributes
+$1/M-2^{-t-q}\ge2^{-t-q}$ to $A_i$ on the input side. Using its
+suffix and all prefixes of depth $p\ge t$ gives
+$1/M-2^{-p-q}\ge2^{-p-u}$ for the output side. Hence
+\[
+ \beta_w\le2^t A_i,\qquad \alpha_w\le2^u A_j .
+\]
+Since matched inputs and matched outputs are separately distinct,
+$\sum_w h_w(\alpha_w+\beta_w)\le(2^t+2^u)A$.
+
+The complementary prefixes and suffixes at $w$ concatenate to routes
+of total mass $(1-\alpha_w)(1-\beta_w)$. They have $p<t$ and
+$q<u$, whence $d=p+q<k$. A fixed route of depth $d<k$ has at most
+$k-d$ such segments. Indeed, its prefix depth must satisfy
+$d-u+1\le p\le t-1$, and it has only one segment per prefix depth.
+Therefore $\sum_w(1-\alpha_w)(1-\beta_w)\le S$.
+
+Using $1\le\alpha+\beta+(1-\alpha)(1-\beta)$ and $h_w\le2^t$ yields
+\[
+ \nu\le(2^t+2^u)A+2^t S
+ < (2^{t+1}+2^u)\,2nr/M .
+\]
+Here $S<L\le A<2nr/M$ by (1)--(2). Now
+$2^{t+1}+2^u\le3\sqrt{2M}$ by the two parities of $k$.
+Substitution in (4) proves the claimed bound. If $M\ge25r^4$ then
+$n/M\le26/25$ and $6\sqrt2(26/25)/5<2$. For even $n$ a positive
+$e$ would be at least two. Section 1 supplies equality. \hfill\textcolor{sea}{\rule{6pt}{6pt}}
+
+\lead{Consequences.}
+The first three values in Theorem 1 are $36,85,198$ at $n=18,34,66$.
+By Klein's Corollary 6.1~[3], the maximum dimension $q(n)$ of a Boolean
+Bruhat interval in the symmetric group satisfies $q(n)\le f(n)$.
+In particular $q(18)\le36$. We leave equality for this latter bound
+open.
+
+In either exact range, $b(M+r)=kM/2+r+b(r)$ shows that the gap
+above the binary-digit construction is $(k/2-1)r-b(r)$. Theorem 2 also
+gives $f(M+r)=k(M+r)/2+o(r)$ for positive even $r=o(\sqrt M)$ as
+$k\to\infty$. How far above $2^k$ does exact equality persist for
+consecutive even orders?
+
+\medskip
+\lead{References}
+\small
+
+[1] A. Mehrabian, D. Mitsche and P. Pra{\l}at.
+\href{https://doi.org/10.1137/120898528}{On the maximum density of graphs with unique-path labelings}.
+\emph{SIAM J. Discrete Math.} 27 (2013), 1228--1233.
+\href{https://arxiv.org/pdf/1211.2641}{Preprint, Section 3}.
+
+[2] J. Nistal, Conjecture Lab.
+\href{https://github.com/n1stal/conjecture-lab/blob/aad5377a86642bd62601f837ec6e0b0b48ca1b8d/PalomarPackages/UniquePathLabelDensity/PROOF.md}{The exact maximum-density proposal for unique-path-labelled graphs is false}.
+Online proof, 2 December 2026, version \texttt{aad5377}.
+
+[3] F. Klein. \href{https://arxiv.org/pdf/2612.04841}{The dyadic Bruhat hypercubes are optimal}.
+arXiv:2612.04841 (2026), Section 6.
+\end{document}

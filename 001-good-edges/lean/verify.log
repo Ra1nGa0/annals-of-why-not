@@ -1,0 +1,71 @@
+Rebuilding all proof modules into a fresh temporary directory
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Core.lean
+Checking Graph.lean
+Checking Cyclic.lean
+Checking Energy.lean
+Checking Rectangle.lean
+Checking Levels.lean
+Checking Exact.lean
+'GoodEdges.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoodEdges.eighteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Potential.lean
+Checking Cover.lean
+Checking Estimates.lean
+Checking Aggregate.lean
+Checking GoodEdges.lean
+'GoodEdges.theorem_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoodEdges.exact_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoodEdges.example8196' depends on axioms: [propext, Classical.choice, Quot.sound]
+Statements and transitive axioms
+def GoodEdges.Simple : {V : Type} → Net V → Prop :=
+fun {V} L => List.Pairwise (fun e f => ¬Link f e.a e.b) L
+def GoodEdges.Link : {V : Type} → Edge V → V → V → Prop :=
+fun {V} e x y => e.a = x ∧ e.b = y ∨ e.b = x ∧ e.a = y
+inductive GoodEdges.Path : {V : Type} → V → Net V → V → Prop
+number of parameters: 1
+constructors:
+GoodEdges.Path.stop : ∀ {V : Type} (x : V), Path x [] x
+GoodEdges.Path.step : ∀ {V : Type} {x y z : V} {e : Edge V} {p : Net V},
+  Link e x y → (∀ f ∈ p, ¬touches f x) → Path y p z → Path x (e :: p) z
+def GoodEdges.Good : {V : Type} → Net V → (Edge V → ℝ) → Prop :=
+fun {V} L label =>
+  ∀ ⦃x y : V⦄,
+    x ≠ y →
+      ∀ ⦃p q : Net V⦄,
+        Path x p y →
+          Path x q y →
+            (∀ f ∈ p, f ∈ L) →
+              (∀ f ∈ q, f ∈ L) →
+                List.Pairwise (fun a b => label a ≤ label b) p → List.Pairwise (fun a b => label a ≤ label b) q → p = q
+def GoodEdges.Possible : ℕ → ℕ → Prop :=
+fun n m => ∃ U x L label, Fintype.card U = n ∧ List.length L = m ∧ Simple L ∧ Good L label
+def GoodEdges.Exact : ℕ → ℕ → Prop :=
+fun n m => IsGreatest {l | Possible n l} m
+GoodEdges.theorem_one (k : ℕ) (hk : 4 ≤ k) : Exact (2 ^ k + 2) (k * (2 ^ (k - 1) + 1))
+GoodEdges.theorem_two {k r n m : ℕ} (hn : n = 2 ^ k + r) (hr : 0 < r) (hs : r < 2 ^ k) (hp : Possible n m) :
+  (2 * m - k * n) ^ 2 * (2 ^ k) ^ 3 < 72 * n ^ 2 * r ^ 4
+GoodEdges.exact_range {k r n : ℕ} (hn : n = 2 ^ k + r) (heven : Even n) (hs : 25 * r ^ 4 ≤ 2 ^ k) : Exact n (k * n / 2)
+GoodEdges.eighteen : Exact 18 36
+GoodEdges.thirtyFour : Exact 34 85
+GoodEdges.sixtySix : Exact 66 198
+GoodEdges.example8196 : Exact 8196 53274
+'GoodEdges.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoodEdges.theorem_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoodEdges.exact_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoodEdges.eighteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoodEdges.thirtyFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoodEdges.sixtySix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoodEdges.example8196' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 7 axiom lists match the standard set.
+Project modules: 12. Logical declarations: 400. Excluded compiler-only declarations: 182.
+Kernel replay from 14 direct external imports.
+Replayed GoodEdges.theorem_one
+Replayed GoodEdges.theorem_two
+Replayed GoodEdges.exact_range
+Replayed GoodEdges.eighteen
+Replayed GoodEdges.thirtyFour
+Replayed GoodEdges.sixtySix
+Replayed GoodEdges.example8196
+Kernel replay passed.
+PASS

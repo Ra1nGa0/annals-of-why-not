@@ -1,0 +1,9 @@
+n=2, audited 2 good ordered graphs, maximum 1 edges
+n=3, audited 10 good ordered graphs, maximum 2 edges
+n=4, audited 157 good ordered graphs, maximum 4 edges
+n=5, audited 7241 good ordered graphs, maximum 5 edges
+n=10, m=16, depth histogram and matching size: ({3: 64, 4: 32}, 8)
+n=18 DFS with ties: 16 endpoints per start including the start
+n=18 local switch check, level increments and counts: {2: 15}
+18 cyclic constructions audited for k=4..9, r=2,4,6.
+All finite checks passed.
